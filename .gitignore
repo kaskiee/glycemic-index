@@ -304,6 +304,9 @@ FakesAssemblies/
 .ntvs_analysis.dat
 node_modules/
 
+# Web build output (Vite)
+dist/
+
 # Visual Studio 6 build log
 *.plg
 
