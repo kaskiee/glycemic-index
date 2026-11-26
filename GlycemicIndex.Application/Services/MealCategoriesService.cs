@@ -1,7 +1,8 @@
+using GlycemicIndex.Application.Dtos;
 using GlycemicIndex.Application.Mappings;
 using Microsoft.EntityFrameworkCore;
 
-namespace GlycemicIndex.Application;
+namespace GlycemicIndex.Application.Services;
 
 public sealed class MealCategoriesService(IDbContextGI context) : IMealCategoriesService
 {

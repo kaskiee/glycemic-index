@@ -1,4 +1,6 @@
-namespace GlycemicIndex.Application;
+using GlycemicIndex.Application.Dtos;
+
+namespace GlycemicIndex.Application.Services;
 
 public interface IMealCategoriesService
 {

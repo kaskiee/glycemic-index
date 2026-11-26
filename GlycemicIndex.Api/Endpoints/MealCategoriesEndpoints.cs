@@ -1,4 +1,4 @@
-using GlycemicIndex.Application;
+using GlycemicIndex.Application.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GlycemicIndex.Api.Endpoints;

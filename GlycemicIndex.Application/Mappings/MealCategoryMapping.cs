@@ -1,3 +1,4 @@
+using GlycemicIndex.Application.Dtos;
 using GlycemicIndex.Domain.Entities;
 
 namespace GlycemicIndex.Application.Mappings;

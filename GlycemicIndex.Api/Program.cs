@@ -1,4 +1,5 @@
 using GlycemicIndex.Api.Endpoints;
+using GlycemicIndex.Api.Middleware;
 using GlycemicIndex.Application;
 using GlycemicIndex.Infrastructure;
 
@@ -12,6 +13,7 @@ builder.Services.AddApplication();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -22,5 +24,6 @@ app.UseHttpsRedirection();
 
 app.MapHealthCheckEndpoints();
 app.MapMealCategoriesEndpoints();
+app.MapFoodProductsEndpoints();
 
 app.Run();
