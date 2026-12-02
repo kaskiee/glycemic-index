@@ -31,4 +31,18 @@ public class MealEntry
     public decimal Fiber { get; set; }
 
     public int GlycemicIndex { get; set; }
+
+    public MealEntry(Meal meal, FoodProduct foodProduct, decimal quantityGrams)
+    {
+        Meal = meal;
+        FoodProduct = foodProduct;
+        QuantityGrams = quantityGrams;
+    }
+
+    public MealEntry(Meal meal, Dish dish, decimal portions)
+    {
+        Meal = meal;
+        Dish = dish;
+        Portions = portions;
+    }
 }

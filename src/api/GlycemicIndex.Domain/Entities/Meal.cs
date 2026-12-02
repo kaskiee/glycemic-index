@@ -11,4 +11,10 @@ public class Meal
     public MealCategory MealCategory { get; set; } = null!;
 
     public List<MealEntry> Entries { get; set; } = [];
+
+    public Meal(DateOnly date, MealCategory mealCategory)
+    {
+        Date = date;
+        MealCategory = mealCategory;
+    }
 }
