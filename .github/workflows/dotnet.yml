@@ -1,0 +1,53 @@
+name: .NET
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v6
+      with:
+        dotnet-version: 10.0.x
+    - name: Restore dependencies
+      run: dotnet restore
+      working-directory: src/api
+    - name: Build
+      run: dotnet build --no-restore
+      working-directory: src/api
+    - name: Run Test With Coverage
+      run: dotnet test --no-build --verbosity normal --collect:"XPlat Code Coverage"
+      working-directory: src/api
+    - name: Extract Coverage Percentage
+      if: always()
+      run: |
+        COVERAGE_FILE=$(find . -type f -name "coverage.cobertura.xml" | head -n 1)
+        if [ -z "$COVERAGE_FILE" ]; then
+          echo "Coverage file not found"
+          echo "COVERAGE_PERCENT=N/A" >> $GITHUB_ENV
+        else
+          echo "Coverage file: $COVERAGE_FILE"
+          COVERAGE_PERCENT=$(grep -oP 'line-rate="\K[0-9.]+' "$COVERAGE_FILE" | head -n 1 | awk '{printf "%.2f", $1 * 100}')
+          echo "Coverage Percentage: $COVERAGE_PERCENT%"
+          echo "COVERAGE_PERCENT=$COVERAGE_PERCENT" >> $GITHUB_ENV
+        fi
+    - name: Post Commit Comment
+      if: always()
+      uses: peter-evans/commit-comment@v4
+      with:
+        token: ${{ secrets.GITHUB_TOKEN }}
+        sha: ${{ github.sha }}
+        body: |
+          **Build Status:** ${{ job.status }}
+          **Coverage Percentage:** ${{ env.COVERAGE_PERCENT }}%
